@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Wetline</title>
-<meta name="description" content="Wetline: a 3D arcade racing game with four tracks, five cars, skins, drifting, takedowns, an open city with traffic, police and cars to take and online play for up to six.">
+<meta name="description" content="Wetline: a 3D arcade racing game with seven tracks, eight cars, skins, drifting, takedowns, an open city with traffic, police and cars to take and online play for up to six.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,500;0,700;1,700;1,900&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=13">
 
 </head>
 <body data-screen="load">
@@ -15,8 +15,8 @@
 <section id="load"><h1>Wetline</h1><div class="kerb"><i id="bar"></i></div><p id="loadmsg" role="status">Loading the circuit</p></section>
 
 <section id="menu" aria-label="Main menu">
-  <div id="me"><button class="music" title="Turn music on or off">Music on</button><button id="who" title="Change your name">Driver</button><button id="purse" class="coins" title="Open the garage">0 coins</button></div>
-  <header><h1>Wetline</h1><p>Race four tracks or cause trouble in the open city. Drift and jump to earn coins for new cars and skins.</p></header>
+  <div id="me"><button class="music" title="Turn music on or off">Music on</button><button id="who" title="Change your name">Driver</button><button id="acct" hidden>Sign in</button><button id="purse" class="coins" title="Open the garage">0 coins</button></div>
+  <header><h1>Wetline</h1><p>Race seven tracks or cause trouble in the open city. Drift and jump to earn coins for new cars and skins.</p></header>
   <div class="opts">
     <fieldset class="wide"><legend>Track</legend><div id="track" class="seg"></div></fieldset>
     <fieldset class="wide"><legend>Sky</legend><div id="sky" class="seg"></div></fieldset>
@@ -44,13 +44,19 @@
   <h3>Paint</h3><div id="paint" class="swatches"></div>
   <button id="buy" class="primary" hidden>Buy</button><button data-act="close">Done</button></dialog>
 <dialog id="dlg-name"><h2>Your name</h2><form id="nm-form"><label for="nm-input">Up to 16 letters or numbers</label><div class="row"><input id="nm-input" type="text" maxlength="16" autocomplete="nickname" spellcheck="false"><button class="primary">Save</button></div></form><p id="nm-note" class="hint" role="status"></p><p class="hint padonly">Controller: up and down change the letter, right adds one, left removes it, A saves.</p></dialog>
+<dialog id="dlg-acct"><h2 id="ac-title">Sign in</h2>
+  <form id="ac-form"><p class="hint">Your coins, cars, skins and records follow you to any device or site.</p><label for="ac-email">Email</label><input id="ac-email" type="email" autocomplete="username" required><label for="ac-pass">Password, at least 6 characters</label><input id="ac-pass" type="password" autocomplete="current-password" minlength="6" maxlength="100" required>
+    <div class="row"><button class="primary" value="signIn">Sign in</button><button value="create">Create account</button><button type="button" id="ac-forgot">Forgot password</button></div><p class="hint">We store your email and your game progress, nothing else. Under 13? Ask a parent to make the account.</p></form>
+  <form id="ac-in" hidden><p>Signed in as <b id="ac-who"></b></p><p id="ac-saved" class="hint"></p><div class="row"><button type="button" class="primary" id="ac-out">Sign out</button><button type="button" id="ac-del">Delete account</button></div>
+    <div id="ac-sure" hidden><label for="ac-pass2">This deletes your account and its online save for good. Progress stays on this device. Type your password to confirm.</label><input id="ac-pass2" type="password" autocomplete="current-password" maxlength="100"><button class="primary">Delete for good</button></div></form>
+  <p id="ac-note" class="hint" role="status"></p><button data-act="close">Close</button></dialog>
 <dialog id="dlg-chat"><h2>Chat</h2><div id="phrases" class="seg"></div><form id="ch-form"><div class="row"><input id="ch-input" type="text" maxlength="120" autocomplete="off" aria-label="Message"><button class="primary">Send</button></div></form><button data-act="close">Close</button></dialog>
 <dialog id="dlg-gfx"><h2>Graphics</h2><p class="hint">Changes show behind this panel straight away.</p>
   <h3>Quality</h3><div id="quality" class="seg"></div>
   <h3>Colour grade</h3><div id="grade" class="seg"></div>
   <h3>Effects</h3><div id="fx" class="checks"></div>
   <p id="perf" class="hint"></p><button class="primary" data-act="close">Done</button></dialog>
-<dialog id="dlg-how"><h2>Controls</h2><dl><dt>Steer</dt><dd>A and D, or left and right arrows</dd><dt>Accelerate, brake</dt><dd>W and S, or up and down arrows</dd><dt>Drift</dt><dd>Hold Space while steering. Steer into the bend to tighten, away to widen. Let go to straighten up. Fills the nitro.</dd><dt>Nitro</dt><dd>Shift</dd><dt>Takedown</dt><dd>Swerve into a rival, or ram one on nitro or mid-drift. It wrecks, you gain nitro, and it respawns a few seconds later.</dd><dt>Getting wrecked</dt><dd>Hard wall hits, head-ons and rivals that lunge at you wreck your car too. Steer into a lunge to win it.</dd><dt>Get out, get in</dt><dd>E, in the Open city. On foot: W and S to walk, A and D to turn, Shift to run, Space to jump.</dd><dt>City</dt><dd>On foot, stand by any car and press E to take it. F or left click to punch. Trouble earns stars and brings the police: get out of their sight to lose them. Stand still near them and you are busted. Crashes here only scratch and dent the car; R puts it back on the road, repaired.</dd><dt>Camera</dt><dd>C</dd><dt>Reset to track</dt><dd>R</dd><dt>Pause, mute</dt><dd>P or Escape, M</dd><dt>Coins</dt><dd>Longer drifts and longer jumps pay more. Takedowns and race places pay too. Spend them in the Garage.</dd><dt>Music</dt><dd>N, or the Music button in the menu and the pause screen</dd><dt>Chat</dt><dd>Enter or T online. V turns your microphone on or off in voice chat.</dd><dt>Controller</dt><dd>Left stick steers, right stick looks around, right and left triggers accelerate and brake. A drift, B or X nitro, Y camera, left bumper get out, Back reset, Start pause, D-pad up chat, D-pad down mute, right bumper microphone. On foot: left stick walks, B runs, A jumps, X punches. In menus: stick or D-pad moves, A chooses, B goes back.</dd><dt>Touch</dt><dd>The car accelerates by itself. Buttons do the rest.</dd></dl>
+<dialog id="dlg-how"><h2>Controls</h2><dl><dt>Steer</dt><dd>A and D, or left and right arrows</dd><dt>Accelerate, brake</dt><dd>W and S, or up and down arrows</dd><dt>Drift</dt><dd>Hold Space while steering. Steer into the bend to tighten, away to widen. Let go to straighten up. Fills the nitro.</dd><dt>Nitro</dt><dd>Shift</dd><dt>Takedown</dt><dd>Swerve into a rival, or ram one on nitro or mid-drift. It wrecks, you gain nitro, and it respawns a few seconds later.</dd><dt>Getting wrecked</dt><dd>Hard wall hits, head-ons and rivals that lunge at you wreck your car too. Steer into a lunge to win it.</dd><dt>Get out, get in</dt><dd>E, in the Open city. On foot: W, A, S and D to walk, Shift to run, Space to jump. The mouse looks around freely; C puts the camera behind you, and Escape frees the mouse.</dd><dt>City</dt><dd>On foot, stand by any car and press E to take it. F or left click to punch. Trouble earns stars and brings the police: get out of their sight to lose them. Stand still near them and you are busted. Crashes here only scratch and dent the car; R puts it back on the road, repaired.</dd><dt>Camera</dt><dd>C</dd><dt>Reset to track</dt><dd>R</dd><dt>Pause, mute</dt><dd>P or Escape, M</dd><dt>Coins</dt><dd>Longer drifts and longer jumps pay more. Takedowns and race places pay too. Spend them in the Garage.</dd><dt>Music</dt><dd>N, or the Music button in the menu and the pause screen</dd><dt>Chat</dt><dd>Enter or T online. V turns your microphone on or off in voice chat.</dd><dt>Controller</dt><dd>Left stick steers, right stick looks around, right and left triggers accelerate and brake. A drift, B or X nitro, Y camera, left bumper get out, Back reset, Start pause, D-pad up chat, D-pad down mute, right bumper microphone. On foot: left stick walks, right stick looks around freely, B runs, A jumps, X punches. In menus: stick or D-pad moves, A chooses, B goes back.</dd><dt>Touch</dt><dd>The car accelerates by itself. Buttons do the rest. On foot, drag across the view to look around.</dd></dl>
   <h3>Credits</h3><p class="hint">Music: an original track made for this game. Car: Car Concept (github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept), Khronos glTF Sample Assets, from a model by Unity Fan, CC BY 4.0 (creativecommons.org/licenses/by/4.0/); simplified, repainted, logos removed. Skies: Quarry 01, Blouberg Sunrise 2 and Moonless Golf, Poly Haven (polyhaven.com/hdris), CC0, retouched. Rendered with three.js (threejs.org). Online play uses PeerJS (peerjs.com); players connect to each other directly.</p>
   <button class="primary" data-act="close">Done</button></dialog>
 <dialog id="dlg-online"><h2>Play online</h2>
@@ -59,6 +65,6 @@
   <div id="on-in" class="stack" hidden><p>Room code <b id="on-code"></b></p><ul id="on-list"></ul><p id="on-tip" class="hint"></p><p id="on-pub" class="hint">Text chat only in public rooms. Open a private room to talk with friends by voice.</p><div class="row"><button id="on-voice">Join voice chat</button><button id="on-copy">Copy invite</button><button id="on-leave">Leave room</button></div></div>
   <p id="on-note" class="hint" role="status"></p><button data-act="close">Close</button></dialog>
 <dialog id="dlg-end"><h2 id="endtitle">Finished</h2><ol id="table"></ol><p id="endbest" class="hint"></p><p id="waithost" class="hint" hidden>The host starts the next race.</p><div class="row"><button class="primary" data-act="restart" id="rematch">Race again</button><button data-act="menu">Menu</button></div></dialog>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=13"></script>
 </body>
 </html>
